@@ -73,13 +73,17 @@ a.navbar-item:hover {
     color: #fff !important;
 }
 
-.navbar,
-.navbar-menu {
+.navbar {
     background: #29363b;
 }
 
-.navbar-burger {
-    color: #ffffff;
+.navbar-brand {
+    flex-grow: 1;
+}
+
+.navbar-time {
+    font-size: clamp(11px, 3.2vw, 14px);
+    white-space: nowrap;
 }
 
 .subtitle span {
@@ -238,7 +242,7 @@ a.navbar-item:hover {
 
 @media (prefers-color-scheme: dark) {
 
-    .navbar-menu,
+    .navbar,
     .footer {
         background: #2d333b;
     }
@@ -256,10 +260,6 @@ a.navbar-item:hover {
     .navbar-item,
     .navbar-link {
         color: #adbac7 !important;
-    }
-
-    .navbar {
-        background: #2d333b;
     }
 
     .tabs li.is-active a {
@@ -316,12 +316,8 @@ a.navbar-item:hover {
 }
 
 @media (min-width: 1025px) {
-    .navbar-menu {
-        margin-right: 6rem;
-    }
-
     .navbar-brand {
-        margin-left: 6rem;
+        margin: 0 6rem;
     }
 }
 
@@ -353,6 +349,19 @@ a.navbar-item:hover {
 }
 
 @media (max-width: 500px) {
+    .navbar-item {
+        padding-inline: 1.25vw;
+    }
+
+    .navbar-brand .navbar-item:first-child {
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    a.navbar-item {
+        font-size: clamp(12px, 3.75vw, 16px);
+    }
+
     .title {
         font-size: 20px;
     }
