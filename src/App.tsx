@@ -100,7 +100,6 @@ export const App = () => {
 	const location: any = useLocation();
 	const [isError, setError] = useState<boolean>(false);
 	const [isLoading, setLoading] = useState<boolean>(true);
-	const [menuActive, setMenuActive] = useState<boolean>(false);
 	const [data, setData] = useState<Data>();
 
   useEffect(() => {
@@ -131,39 +130,15 @@ export const App = () => {
 						<img src="./img/logo.svg" height="28" width="112" alt="logo"/>
 					</Navbar.Item>
 					{!isLoading && !isError && data && (
-						<Navbar.Burger
-							className={menuActive ? 'is-active' : ''}
-							onClick={() => setMenuActive(!menuActive)}
-						/>
+						<>
+							<Link to="/" className="navbar-item">Mainnet</Link>
+							<Link to="/testnet" className="navbar-item">Testnet</Link>
+							<Navbar.Item renderAs="div" className="navbar-time ml-auto">
+								{`${new Date(data.time * 1000).toLocaleTimeString()} ${new Date(data.time * 1000).toLocaleDateString()}`}
+							</Navbar.Item>
+						</>
 					)}
 				</Navbar.Brand>
-				{!isLoading && !isError && data && (
-					<Navbar.Menu
-						className={menuActive ? 'is-active' : ''}
-					>
-						<Navbar.Container className="navbar-start">
-							<Link
-								to="/"
-								className="navbar-item"
-								onClick={() => setMenuActive(false)}
-							>
-								Mainnet
-							</Link>
-							<Link
-								to="/testnet"
-								className="navbar-item"
-								onClick={() => setMenuActive(false)}
-							>
-								Testnet
-							</Link>
-						</Navbar.Container>
-						<Navbar.Container align="right">
-							<Navbar.Item renderAs="div" style={{ fontSize: 14 }}>
-								{data ? `${new Date(data.time * 1000).toLocaleTimeString()} ${new Date(data.time * 1000).toLocaleDateString()}` : ''}
-							</Navbar.Item>
-						</Navbar.Container>
-					</Navbar.Menu>
-				)}
 			</Navbar>
 			<main style={{ minHeight: 'calc(100vh - 231.8px)' }}>
 				<Routes>
